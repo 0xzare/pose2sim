@@ -82,6 +82,7 @@ https://github.com/user-attachments/assets/51a9c5a1-a168-4747-9f99-b0670927df95
 # Contents
 1. [Installation and Demonstration](#installation-and-demonstration)
    1. [Installation](#installation)
+   - [Desktop GUI quick start](#desktop-gui-quick-start)
    2. [Demonstration Part-1: End to end video to 3D joint angle computation](#demonstration-part-1-end-to-end-video-to-3d-joint-angle-computation)
    3. [Demonstration Part-2: Visualize your results with OpenSim or Blender](#demonstration-part-2-visualize-your-results-with-opensim-or-blender)
    4. [Demonstration Part-3: Try multi-person and batch analyses](#demonstration-part-3-try-multi-person-and-batch-analyses)
@@ -219,6 +220,23 @@ Check that everything went well within Python with these commands:
 > <img src="Content/Storage.png" width="760">
 
 </br>
+
+## Desktop GUI quick start
+
+This fork adds a desktop app for running the Pose2Sim pipeline. The installers and source below are from this fork; the rest of the README documents the upstream project.
+
+1. Open the [GUI v0.1.5 prerelease](https://github.com/0xzare/pose2sim/releases/tag/gui-v0.1.5). For Windows, use `Pose2Sim-Setup-*.exe` or extract the entire portable `Pose2Sim-win64.zip` and launch `Pose2Sim.exe` from it. For Apple Silicon macOS, use `Pose2Sim-macOS.dmg` and drag the app into Applications. These are unsigned prerelease builds; only use files from the release you trust.
+2. On the same release page, download **Source code (zip)** and extract it. Copy `Pose2Sim/Demo_SinglePerson` to a writable folder so you keep the original demo clean. Select that copy as **Project folder**, not its `videos` subfolder. The demo root has `Config.toml`, `videos/` and `calibration/`.
+3. With the clean demo copy, click **Run all**. If re-running a project with an existing `calibration/Calib*.toml`, you can leave **Calibration** unticked and click **Run selected** to reuse it. Follow the in-app log: the first pose run may download model files, and some steps can open interaction or preview windows. For a first run, leave the sample configuration unchanged.
+4. Check the output in the selected project: `pose-3d/*.trc` contains 3D marker positions; `kinematics/*.mot` contains joint angles, beside the scaled `.osim` model. In OpenSim, open the matching `.osim` with **File → Open Model**, then load the `.mot` with **File → Load Motion**. The [existing OpenSim preview](https://github.com/0xzare/pose2sim/blob/gui-v0.1.5/Content/OpenSim.JPG) shows the downstream viewer, not this fork's desktop app.
+
+**Running from source:** With a Python 3.11+ virtual environment active and a checkout of this fork, run `python -m pip install -e ".[gui]"` from the repository root, then `python -m GUI`. Use the demo from the same checkout.
+
+**If a step fails:** Confirm that the selected folder is the writable demo root, then export the in-app log. A useful bug report includes the OS, GUI version, and first failing step; remove any personal paths or data before sharing it.
+
+### راه‌اندازی سریع نسخهٔ گرافیکی
+
+از [نسخهٔ گرافیکی ۰٫۱٫۵](https://github.com/0xzare/pose2sim/releases/tag/gui-v0.1.5) نصب‌کنندهٔ ویندوز، فایل پرتابل یا فایل مک اپل سیلیکون را بگیر. از همان صفحه **Source code (zip)** را هم دانلود کن و پوشهٔ `Pose2Sim/Demo_SinglePerson` را در یک مسیر قابل نوشتن کپی کن. در برنامه همین پوشه را به‌عنوان **پوشهٔ پروژه** بده، نه زیرپوشهٔ `videos`، و **اجرای همه** را بزن. بعد از پایان، موقعیت نشانگرها در `pose-3d/*.trc` و زاویهٔ مفصل‌ها در `kinematics/*.mot` است. در OpenSim ابتدا مدل `.osim` متناظر و سپس فایل `.mot` را باز کن.
 
 ## Demonstration Part-1: End to end video to 3D joint angle computation
 
